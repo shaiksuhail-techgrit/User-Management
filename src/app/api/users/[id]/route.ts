@@ -8,7 +8,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const id = params.id;
+  const { id } = await params;
   const user = await getUserByIdService(id);
   return NextResponse.json(user, { status: user.success ? 200 : 500 });
 }
